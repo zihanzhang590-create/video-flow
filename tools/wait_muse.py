@@ -100,6 +100,8 @@ def main():
                 if text.lstrip().startswith("[memsearch]") or text.startswith("Time sampled") or text.startswith("<system-reminder>"):
                     continue
                 seen.add(seq)
+                if text.lstrip().startswith("【MUSE 视频派单"):
+                    continue
                 if MARK in text:
                     saved = save_attachments(job, content)
                     (outdir / "delivery.txt").write_text(text, encoding="utf-8")
