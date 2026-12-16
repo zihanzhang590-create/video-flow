@@ -11,7 +11,7 @@ A spec-first, two-agent workflow for AI video generation — a local agent owns 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Workflow](https://img.shields.io/badge/Workflow-spec%20--%3E%20dispatch%20--%3E%20QA%20--%3E%20archive-7c3aed)](#工作流)
-[![Status](https://img.shields.io/badge/Status-v0.4-0ea5e9)](#)
+[![Status](https://img.shields.io/badge/Status-v0.5-0ea5e9)](#)
 
 **姊妹项目**：[image-flow — 双代理生图工作流](https://github.com/zihanzhang590-create/image-flow)
 
@@ -22,7 +22,7 @@ A spec-first, two-agent workflow for AI video generation — a local agent owns 
 - [工作流](#工作流)
 - [快速开始](#快速开始)
 - [规格卡字段](#规格卡字段)
-- [提示词模板：真人实拍 · 单次连续手持](#提示词模板真人实拍--单次连续手持)
+- [视频提示词模板：五段式细化](#视频提示词模板五段式细化)
 - [产物结构与 manifest](#产物结构与-manifest)
 - [冒烟样例](#冒烟样例)
 - [隐私与安全](#隐私与安全)
@@ -48,7 +48,7 @@ AI 视频真正麻烦的地方，不是生成一条十秒片段，而是把一�
 | 🧾 | **规格先行** | 需求先落到 `spec.json` 和逐镜头 `storyboard.md`；缺项标 `[TBD]`，不靠对话记忆 |
 | 🧭 | **两个代理，各干擅长的** | 本地管文件、剪辑与验收；云端专注分镜、关键帧与视频生成 |
 | 🎬 | **镜头化生产** | 单条生成默认约 10 秒，长片按镜头拆单；先确认关键帧/锚点镜头，再批量生成 |
-| 🧑‍🤝‍🧑 | **真人实拍提示词模板** | 一镜到底、手持步行、约 10 秒：五段式模板（拍摄与运动 / 场景与时间 / 逐秒时间轴 / 真实质感 / 声音），附完整样例 |
+| 🧑‍🤝‍🧑 | **视频提示词细化模板** | 五段式（拍摄与运动 / 场景与时间 / 时间轴 / 真实质感 / 声音）：像样例一样细化到可执行，不限题材、时长与机位，附完整样例 |
 | 🎞️ | **本地字幕与合成** | 字幕与标题由本地 ffmpeg 烧录；生成片段默认不带字，避免二次压制损坏 |
 | 🧪 | **验收有清单** | 时长、画幅、帧率、编码、音轨、黑帧、响度、字幕逐项核对，结果留 `accepted / rejected / pending` |
 | 📦 | **交付可追溯** | 原始片段与成片记录 `sha256`、字节数；有 `ffprobe` 时自动补宽高、帧率、时长与编码 |
@@ -108,7 +108,7 @@ mkdir -p outputs/2026-12-17_teaser_01
 cp examples/spec.example.json outputs/2026-12-17_teaser_01/spec.json
 # 按需修改 spec.json 里的 job / goal / duration / format / storyboard 等字段；
 # 同目录补一份逐镜头 storyboard.md，写明主体、场景、动作、构图、光线与运镜。
-# 真人实拍一镜到底镜头（约 10 秒）直接按 docs/prompt-template.md 的五段式模板写，完整样例见 examples/prompt-live-action-wuzhen.md。
+# 每个镜头的视频提示词按 docs/prompt-template.md 的五段式细化模板写，完整样例见 examples/prompt-live-action-wuzhen.md。
 ```
 
 ### 2. 派单
@@ -158,19 +158,19 @@ python tools/finalize_job.py 2026-12-17_teaser_01
 
 完整字段定义、审批门槛与验收标准见 [`SKILL.md`](SKILL.md)，可直接复制的起点见 [`examples/spec.example.json`](examples/spec.example.json)。
 
-## 提示词模板：真人实拍 · 单次连续手持
+## 视频提示词模板：五段式细化
 
-需要「真人实拍感 + 一镜到底 + 约 10 秒」时，按 [`docs/prompt-template.md`](docs/prompt-template.md) 的五段式结构写该镜头的提示词，完整样例见 [`examples/prompt-live-action-wuzhen.md`](examples/prompt-live-action-wuzhen.md)。规则速览（全文见 [`SKILL.md` §4.1](SKILL.md)）：
+写任何视频镜头的提示词时，按 [`docs/prompt-template.md`](docs/prompt-template.md) 的五段式格式把提示词**细化到可执行**（完整样例见 [`examples/prompt-live-action-wuzhen.md`](examples/prompt-live-action-wuzhen.md)；样例只是恰好约 10 秒单次连续手持，模板不限题材、时长、机位与镜头数）。规则速览（全文见 [`SKILL.md` §4.1](SKILL.md)）：
 
-| 段落 | 写什么 | 硬性要点 |
+| 段落 | 写什么 | 细化要点 |
 |---|---|---|
-| 01 拍摄与运动要求 | 10 秒、实时速度、单次连续手持；0—9 秒持续向前步行 | 不能静止 / 定格 / 照片幻灯片 / 只有被摄物动；排除慢动作、延时、无人机、稳定器滑轨、CGI、剪辑切镜 |
-| 02 场景与时间 | 具体地点（「是 X，不是泛泛的 Y」）、时间天气、材质做旧与光线 | 清晨柔和自然光、略灰略冷低对比；无高饱和 / HDR / 美颜磨皮 / 过度锐化 |
-| 03 镜头路径与时间轴 | 0—2 / 2—4 / 4—6 / 6—8 / 8—9 / 9—10 秒逐段写 | 前景元素从两侧掠过产生视差；远景参照物逐渐变大；新主体持续动作；最后 1 秒才减速停住且环境仍在动 |
-| 04 真实质感要求 | 「真实 A、真实 B…」材质与光学细节、做旧痕迹、胶片颗粒 | 阴影柔和、透视稳定、不扭曲不变形 |
-| 05 声音 | 只列自然环境声 | 不要音乐、不要旁白、不要音效夸张化 |
+| 01 拍摄与运动要求 | 时长与速度、拍摄方式、机位与运镜路径、运动质感、起止点 | 写清怎么动、动多快、带什么质感；写视差（前景掠过、远景随运动变化）；写明确禁止项（无意义静止 / 定格 / 幻灯片 / 突然转向 / 切镜 / CGI……按实际拍法取舍） |
+| 02 场景与时间 | 具体地点、时间天气、环境状态、材质做旧原因、光线 | 先钉死地点（「是 X，不是泛泛的 Y」）；材质写做旧原因；光线写清方向 / 色温 / 对比并带否定清单（不要高饱和 / HDR / 过度锐化） |
+| 03 镜头路径与时间轴 | 按实际时长与节奏切段，逐段写镜头与主体的动作过程 | 每段一个注意焦点；主体动作写过程（不是「经过」）；写清前景 / 背景相对运动与视差；衔接（减速 / 转向 / 切镜 / 停住）按你的设计来；覆盖完整时长 |
+| 04 真实质感要求 | 「真实 A、真实 B…」材质与光学细节、道具做旧、画质 | 补胶片颗粒 / 阴影 / 低饱和；层次（不是贴图）；结构稳定（透视稳定、不扭曲不变形） |
+| 05 声音 | 穷举环境声 / 音效并限定范围 | 写「只有……」与「不要音乐 / 旁白 / 音效夸张化」；需要 BGM / 旁白时写明声音设计与音量 |
 
-用法：把填好的全文放进该镜头的 `storyboard.md`（或 `spec.json` 的 `storyboard[].desc`）；画面内文字默认 `none`，需要时在派单的「文字 / 标题」里逐字给出。换主题时保持五段结构与否定清单不变，只替换地点、前景、远景、逐秒事件、材质与声音。
+用法：把填好的全文放进该镜头的 `storyboard.md`（或 `spec.json` 的 `storyboard[].desc`）；画面内文字默认 `none`，需要时在派单的「文字 / 标题」里逐字给出。换主题时保持五段格式与细化程度，替换地点、前景、远景、动作、材质与声音即可。
 
 ## 产物结构与 manifest
 
