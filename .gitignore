@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime outputs (spec.json, storyboard.md, raw/, final/, cover.jpg, manifest.json, logs)
+outputs/
+
+# Per-job runtime state
+.delivery_meta.json
+delivery.txt
+dispatch.txt
+
+# Secrets / local config
+.env
+.env.*
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

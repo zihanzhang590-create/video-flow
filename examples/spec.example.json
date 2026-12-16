@@ -1,0 +1,28 @@
+{
+  "job": "2026-12-17_teaser_01",
+  "requester": "owner",
+  "goal": "为文章生成 15 秒预告短片",
+  "usage": "社交短片",
+  "duration": { "total_sec": 15, "per_shot_sec": [5, 5, 5] },
+  "format": { "ratio": "9:16", "resolution": "1080x1920", "fps": 30 },
+  "shots": 3,
+  "storyboard": [
+    { "shot": 1, "desc": "清晨窗台，橘猫伸懒腰，镜头缓慢推近", "camera_motion": "slow_push_in" },
+    { "shot": 2, "desc": "窗外初雪飘落，镜头固定", "camera_motion": "static" },
+    { "shot": 3, "desc": "热可可冒热气特写，镜头轻摇", "camera_motion": "slow_pan" }
+  ],
+  "style_anchor": "温暖治愈的日系插画、柔和自然光、低饱和",
+  "reference_images": [],
+  "voiceover": "冬天来了，窗台上的小家伙等到了第一场雪。",
+  "subtitles": {
+    "language": "zh-CN",
+    "text": "来自口播稿",
+    "style": "白字黑描边，底部居中",
+    "burn_in": true
+  },
+  "music": "轻钢琴，音量 -18dB，原声 -12dB",
+  "text": "none",
+  "deadline": "2026-12-18 18:00 +08:00",
+  "budget_limit_credit": "[TBD]",
+  "revision": 1
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": "0.1",
+  "job": "2026-12-16_video_smoke_01",
+  "requester": "owner",
+  "created_at": "2026-12-16T22:57:49+08:00",
+  "spec": {
+    "goal": "视频冒烟测试：橘猫看初雪，验证 Muse→DSH 视频交付、落盘与验收通道",
+    "usage": "测试",
+    "duration_total_sec": 10.0,
+    "format": {
+      "ratio": "1:1",
+      "resolution": "960x960",
+      "fps": 24
+    },
+    "shots": 1,
+    "style_anchor": "温暖治愈插画风，柔和自然光，低饱和冬日色调",
+    "camera_motion": [
+      "slow_push_in"
+    ],
+    "voiceover": null,
+    "subtitles": {
+      "language": null,
+      "burn_in": false
+    },
+    "text": "none"
+  },
+  "generator": "muse",
+  "engine": "muse-cloud",
+  "revision": 1,
+  "delivery": {
+    "channel": "dsh-session-file",
+    "session_id": "[MUSE_SESSION_ID]",
+    "via": "file-part",
+    "delivered_at": "2026-12-16T22:57:49+08:00",
+    "muse_report": {
+      "model": null,
+      "elapsed": null,
+      "notes": "Muse 回报：960x960 / 10.0s / 24fps / H.264+AAC / 约 5.7MB；橘猫看初雪、雪花飘落、可可冒热气、镜头缓慢推进；无文字水印。"
+    }
+  },
+  "raw_clips": [
+    {
+      "index": 1,
+      "shot": 1,
+      "path": "outputs/2026-12-16_video_smoke_01/raw/clips/01.mp4",
+      "sha256": "653f5ac93152299ef6042896d98cd3a1165fde4e327516caa8d686d8c273f64d",
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "duration_sec": 10.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "bytes": 5739433,
+      "frames": 240
+    }
+  ],
+  "edit": {
+    "engine": "none",
+    "operations": [],
+    "final": {
+      "path": "outputs/2026-12-16_video_smoke_01/final/2026-12-16_video_smoke_01.mp4",
+      "sha256": "653f5ac93152299ef6042896d98cd3a1165fde4e327516caa8d686d8c273f64d",
+      "width": 960,
+      "height": 960,
+      "fps": 24,
+      "duration_sec": 10.0,
+      "container": "mp4",
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "subtitles_burned": false,
+      "note": "冒烟单未做剪辑；final 为 raw 的逐字节副本"
+    }
+  },
+  "cover": {
+    "path": "outputs/2026-12-16_video_smoke_01/cover.jpg",
+    "time_sec": 1.0
+  },
+  "qa": {
+    "tool": "imageio_ffmpeg bundled ffmpeg 9.0.2 (ffmpeg -i / -f null - / blackdetect / volumedetect / ebur128 / silencedetect)",
+    "video_profile": "High",
+    "pix_fmt": "yuv420p",
+    "bit_rate_kbps": 4591,
+    "audio_profile": "AAC LC",
+    "audio_sample_rate_hz": 24000,
+    "audio_channels": 1,
+    "audio_bit_rate_kbps": 100,
+    "integrated_loudness_lufs": -30.8,
+    "loudness_range_lu": 11.1,
+    "true_peak_dbfs": -5.3,
+    "silence_detected": false,
+    "black_frames_detected": false,
+    "text_or_watermark_seen": false,
+    "sample_frames": [
+      "0.2",
+      "2.0",
+      "4.0",
+      "6.0",
+      "8.0",
+      "9.8"
+    ],
+    "contact_sheet": "outputs/2026-12-16_video_smoke_01/qa/contact-sheet.jpg",
+    "frames_dir": "outputs/2026-12-16_video_smoke_01/qa/frames"
+  },
+  "credit_total": null,
+  "budget_limit_credit": null,
+  "budget_confirmed_by": null,
+  "status": "accepted",
+  "acceptance_notes": "通过项：文件可完整解码 240 帧/10.0s，960x960@24fps，H.264 High + AAC LC，MP4 容器，sha256 与交付一致；抽帧 0.2/2.0/4.0/6.0/8.0/9.8s 检查为橘猫围黄围巾看初雪、雪花飘落、热可可冒热气、缓慢推近，主体稳定，无明显畸形/闪烁/黑帧，无文字水印；音轨连续，无静音段、无削波。问题项：音轨整体偏轻（-30.8 LUFS，true peak -5.3 dBFS），不影响冒烟验收。建议：对外发布前可将响度归一到约 -16 LUFS；本单无需重出。"
+}
