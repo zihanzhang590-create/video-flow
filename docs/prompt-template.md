@@ -1,104 +1,134 @@
-# 视频提示词细化模板（五段式）
+# Video Prompt Template — English Five-Section Refinement Guide
 
-> 源自一份效果很好的 Muse 实拍提示词（乌镇西栅·雨后清晨，完整清洗样例见 [`examples/prompt-live-action-wuzhen.md`](../examples/prompt-live-action-wuzhen.md)）。
->
-> 要学的不是它「10 秒 / 一镜到底 / 手持」，而是它**把提示词写到足够细**的写法：机位怎么动、场景具体到哪条街、每一段时间里发生什么、材质是什么质地、声音由哪些组成、什么东西不要——全写死，让生成方没有模糊空间。**时长、机位、拍摄手法、镜头数量都按你自己的片子来**（那份样例恰好是约 10 秒单次连续手持，只是它这个片子的选择）。
+> **Language rule:** every new video shot prompt is written in **English**.
+> Learn the *level of detail*, not the sample's settings: a prompt works when the camera motion, place, timeline, materials, light, sound and exclusions are all pinned down so the generation agent has nothing left to guess. Duration, camera rig, number of shots and aspect ratio always follow **your** film — the five-section structure is the only fixed part.
 
-## 五段式结构（沿用样例的格式）
+## Output contract
 
-```text
-<主题/地点>·<时间/氛围>
-<视频类型> / <时长> / <拍摄方式>
+Send the filled-in prompt to the generation agent inside that shot's `storyboard.md` or `spec.json` `storyboard[].desc`. Screen text is `none` by default; if text is required, give the exact wording and placement in the dispatch's text/title field.
 
-01 拍摄与运动要求
-02 场景与时间
-03 镜头路径与时间轴
-04 真实质感要求
-05 声音
-```
-
-## 各段怎么写（填空 + 示例句式）
-
-### 01 拍摄与运动要求
-
-写清全部镜头语言约束，包括：时长与速度、拍摄方式、镜头怎么运动、运动质感、明确的禁止项、前景/远景的空间关系。
+## The five-section skeleton
 
 ```text
-这是一段<时长>、<速度：实时速度 / 慢动作 / 延时>、<拍摄方式：单次连续手持拍摄 / 多镜头剪接 / 固定机位 / ……>的<类型>视频，<从第 0 秒到第 X 秒镜头必须……；或逐段写镜头在做什么>。
-摄像机模拟<机位与器材，如手持手机/稳定器/无人机>沿<路径><运动方式>：<运动质感：轻微呼吸起伏、左右自然晃动、步伐顿挫 / 平稳推进 / ……>，但运动连续平滑，不跳、不瞬移、不突然转向、<不剪辑、不切镜（若为多镜头则改为写切换方式）>。
-画面必须有明显的<向前/环绕/升降>视差：近处<近景元素>从<位置>掠过，前景<前景元素 A>和<前景元素 B>从镜头两侧划过，远处<远景参照物>逐渐变大/虚化。
-<何时减速、停在何处、看向什么；若多镜头则写清每个镜头的起点与终点。>
-<手法排除：不是慢动作、不是延时、不是无人机、不是稳定器滑轨、不是 CGI 动画 —— 按你的实际拍摄方式取舍，写清「不要什么」。>
+<THEME / LOCATION> — <TIME / ATMOSPHERE>
+<VIDEO TYPE> / <DURATION> / <SHOOTING METHOD>
+
+A cinematic <DURATION>, <ASPECT RATIO>, <FPS>, photorealistic <LIVE-ACTION / DOCUMENTARY / AERIAL> video —
+one continuous unbroken shot, no cuts, no scene changes, no transitions, <CAMERA PERSPECTIVE>.
+
+01 CAMERA & MOTION
+02 SETTING & TIME
+03 SHOT PATH & TIMELINE
+04 PHOTOREALISM & TEXTURE
+05 AUDIO
+CONSTRAINTS
 ```
 
-要点：不只写「镜头在动」，要写清**怎么动、动多快、带什么质感、不做什么**。
+`CONSTRAINTS` is optional; put global exclusions there (no text, no subtitles, no watermarks, no logos, no extra shots, no AI-smooth morphing...). Keep the five numbered sections in order every time.
 
-### 02 场景与时间
+## 01 CAMERA & MOTION
+
+State duration, speed and shooting method, then the exact camera path, motion quality, start / end points, parallax evidence, and what the camera must **not** do.
 
 ```text
-具体地点是<具体地名/场景特征>，不是泛泛的<地域泛称>。<时间 + 天气/季节>，<环境状态：水面细小涟漪和真实倒影、空气里有薄雾和水汽、……>。
-沿<路径>是<建筑/环境细节清单：材质、做旧原因、水渍/污渍/滴水、反光……>。
-岸边/路面是<地面材质与状态：湿漉漉的青石板路、石缝积水反射天光……>。
-整体光线是<光线与色调：清晨柔和自然光，略灰、略冷、低对比 / 黄金时刻侧逆光 / ……>，没有<明信片式高饱和、HDR、美颜磨皮、过度锐化……按风格写否定清单>。
+A <DURATION> <shooting method: single continuous handheld shot / multi-shot sequence / fixed camera / ...>,
+real-time speed, <camera rig: handheld phone / gimbal / drone / ...>.
+The camera moves <path: forward along the bank / descends vertically / orbits slowly / ...> with
+<motion quality: subtle breathing, natural sway, gentle steps, stabilized glide, ...> — continuous
+and smooth, never jumping, never teleporting, never snapping direction.
+Parallax: foreground <element A> and <element B> slide past the lens; distant <reference> steadily
+grows larger / falls into soft focus; <ground / water / ...> flows backward beneath the camera.
+<When it slows, where it stops, what it looks at; otherwise "never stops before the end".>
+Exclusions: not slow motion, not time-lapse, not a drone, not a slider, not CGI. <Keep only the ones that apply.>
 ```
 
-要点：地点先钉死（「是 X，不是泛泛的 Y」）；材质要带**做旧原因**（雨水浸润、长期磨损、受潮卷边……）；光线写到色温、对比与禁止项。
+Key points: not merely "the camera moves" — say **how, how fast, with what texture, and what it never does**.
 
-### 03 镜头路径与时间轴
+## 02 SETTING & TIME
 
-按**你这条片子的实际时长和节奏**切分时间段（样例是 10 秒分 6 段：0—2 / 2—4 / 4—6 / 6—8 / 8—9 / 9—10 秒；15 秒可以切 4–8 段，5 秒可以只切 2–3 段，多镜头则按镜头写——不强制段数与秒数）。
+Pin down a specific place, the time and weather, the state of surfaces, why materials are worn, and the light direction / color temperature / contrast with a negative list.
 
 ```text
-- <a>—<b> 秒：镜头<在哪、怎么动>。画面<下方/左侧/右侧>是<具体元素与状态>，镜头随<运动质感>。近处<前景元素>从<位置>掠过，产生明显<视差/遮挡/景深>。
-- <b>—<c> 秒：镜头继续<运动>，经过<元素/人物/道具>。<被摄主体的细节与状态>，<动态：摆动/被风吹起/……>。远处<参照物>逐渐<变大/清晰>。
-- <c>—<d> 秒：镜头<运动>，前方<远景>更清晰。<主体>正在<动作过程：不是「船经过」，而是「船身持续前进，船桨入水、出水，水面产生真实涟漪和倒影破碎；船夫身体随摇橹有自然重心变化」>。镜头与主体保持<相对运动/视差关系>。
-- <d>—<e> 秒：镜头经过<店铺/环境细节>，<人物/物件的自然小动作：整理物品、抬头或轻微转身，不做夸张表演>。镜头<不停/继续推进/按设计运动>。
-- <e>—<f> 秒：<过渡或减速/转向/切换>，<具体描述>。<环境或主体仍在做什么>。
-- <f>—<g> 秒：<结尾落点：停在哪、看什么、停留多久>；<若接近静止，写明水面、枝叶、衣角等仍有真实运动，不能变成完全定格照片>。
+The exact location is <specific place>, not a generic <region>.
+<Time + weather/season>, with <environment state: fine ripples and real reflections on the water /
+thin mist and moisture in the air / fresh snow and low cloud / ...>.
+Along <path> are <architecture / terrain details: material, wear cause, stains, drips, reflections, ...>.
+The ground is <surface material and state: wet stone slabs with water in the seams reflecting the sky / ...>.
+The overall light is <light direction, color temperature, contrast: soft overcast morning light /
+warm low golden side-backlight / ...>; no <postcard saturation / HDR / beauty smoothing /
+over-sharpening / ...>.
 ```
 
-要点：
+Key points: name the place with "is X, not generic Y"; give each material a **reason** for looking worn (rain soaking, long use, wind erosion...); include a negative list for the grade.
 
-- 每一段都写**可拍、可检验的具体画面**：谁、在哪、做什么、动作过程是什么、前景和背景各自如何变化。
-- 主体不要写成静止道具：动作要有过程、有因果、有细小变化（入水出水、重心变化、整理物品、被风吹动）。
-- 同一段只放一个注意焦点；段落之间写清衔接（减速、转向、切镜或结束）——**停不停、何时停、停多久按你的设计来**。
-- 时间轴要覆盖完整时长，不遗漏中间段。
+## 03 SHOT PATH & TIMELINE
 
-### 04 真实质感要求
+Cover the **entire** duration. Split the timeline according to the real length and rhythm — 10 seconds might use 4–7 beats, 5 seconds 2–3 beats, a multi-shot film one block per shot. Never force 10 seconds / one take / six beats.
 
 ```text
-真实<材质 1>、真实<材质 2>、真实<光学细节：水面的菲涅尔反射和细碎波纹>、真实<环境细节：薄雾>、真实<材质 3：木纹/瓦片>、真实<材质 4：布料纤维>、真实<细节：皮肤毛孔和手部纹理>。
-<画质与后期：轻微自然胶片颗粒，低饱和晨光，阴影柔和；或按你的风格写>。
-<道具做旧：黑篷船木料有旧漆和磨损，船篷布有折痕；蓝印花布有布边、褶皱和轻微透光。>
-<细节层次：柳叶有细碎层次，不是贴图。>
-<结构稳定：所有建筑透视稳定，桥洞、石阶、木柱、屋檐不扭曲不变形。>
+- <a>–<b>s: The camera <position and movement>. <Foreground/midground/background details>. A foreground
+  <element> passes the lens, creating clear parallax.
+- <b>–<c>s: The camera continues <movement>, passing <element/person/prop>. <Subject detail and
+  state>, <motion: cloth / hair / water / dust driven by wind or movement>. Distant <reference>
+  becomes larger / clearer.
+- <c>–<d>s: The camera <movement>; <subject> is doing <action as a process — not "a boat passes",
+  but "the hull moves forward, the oar enters and leaves the water, real ripples break the
+  reflections, the boatman's weight shifts with each stroke">.
+- <d>–<e>s: The camera passes <detail>, while <small natural action>. The camera keeps moving.
+- <e>–<f>s: <Transition / deceleration / turn / stop>; <what the environment or subject is still doing>.
+- <f>–<g>s: <Final resting point: where it stops, what it frames, how long it holds>; if nearly
+  still, water, leaves or fabric still move — never a frozen photo.
 ```
 
-要点：用「真实 A、真实 B……」句式逐项对齐材质与光学效果；道具写旧/写坏/写真实（旧漆、磨损、折痕、布边、褶皱、轻微透光）；最后写画质（胶片颗粒、阴影）、层次（不是贴图）和结构（透视稳定、不变形）。
+Key points:
 
-### 05 声音
+- Each beat is one visual focus with concrete, filmable nouns and verbs.
+- Write subject actions as **processes with cause and effect**; never treat a person, animal or object as a static prop.
+- State foreground / background parallax in every beat.
+- Describe the hand-off between beats (slow down, turn, cut, stop) and cover the full duration with no gaps.
+
+## 04 PHOTOREALISM & TEXTURE
+
+Align materials and optics item by item with "real A, real B, real C...", then grade, set wear, texture depth, and structural stability.
 
 ```text
-只有自然环境声：<声音 1：运河水声>、<声音 2：船桨划水声>、<声音 3：脚步声>、<远处模糊人声>、<清晨鸟鸣>、<微风拂布声>。
-不要音乐，不要旁白，不要音效夸张化。
+Real <material 1>, real <material 2>, real <optical detail: Fresnel reflection and fine ripples on
+water>, real <atmosphere: thin mist>, real <material 3: wood grain / roof tiles>, real <material 4:
+fabric fibers>, real <details: skin pores and hand texture>.
+<Grade and post: subtle natural film grain, low-saturation morning light, soft shadows / ...>.
+<Prop wear: the boat's old paint and scuffs, creases in the canvas cover, frayed cloth edges and
+slight translucency.>
+<Depth: the willow leaves separate into fine layers, not a flat texture map.>
+<Structure: all architecture keeps stable perspective; arches, steps, posts and eaves never warp or melt.>
 ```
 
-要点：穷举声音元素并限定范围（「只有……」「不要……」）；需要 BGM/旁白时改写成对应的声音设计与音量要求。
+Key points: real materials + real wear + real light; state depth ("not a texture map") and structural stability; keep film grain and restraint rather than a plastic "AI smooth" finish.
 
-## 细化自查清单
+## 05 AUDIO
 
-- [ ] 每段都有具体名词、动作、数字或可拍的画面？没有「很美」「很有感觉」这类空词。
-- [ ] 每个视觉元素都带材质或状态（湿、旧、有折痕、反光、薄雾、积水）？
-- [ ] 主体动作写出了过程，不是一句「经过」「在做某事」？
-- [ ] 对镜头的运动有明确描述（方向、速度、质感、起止点），并写了禁止项？
-- [ ] 场景先钉死具体地点，光线写清色温/对比并带否定清单？
-- [ ] 时间轴覆盖全程，段数按实际时长和节奏切分（不硬套 10 秒 / 6 段 / 一镜到底）？
-- [ ] 画质、做旧、层次、结构稳定至少各有一句？
-- [ ] 声音段穷举并限定范围？
-- [ ] 把不想要的东西都写成明确否定（不要什么……）？
+Enumerate the sound bed and bound it. Write the sound design and levels explicitly if BGM / voice-over is wanted.
 
-## 和派单流程的衔接
+```text
+Natural ambient sound only: <sound 1: distant waterfall / canal water>, <sound 2: footsteps on
+wet stone / oar strokes>, <distant indistinct voices / birds at dawn / wind in fabric>.
+No music, no voice-over, no exaggerated sound effects.
+```
 
-- 把填好的全文放进该镜头的 `storyboard.md`（或 `spec.json` 里 `storyboard[].desc`）；`spec.json` 的 `duration` / `format` / `shots` 按你的片子填，模板不限定这些字段。
-- 画面内文字默认 `none`；需要时在派单的「文字 / 标题」里逐字给出。
-- 样例的 10 秒、单次连续手持只是其中一种拍法；换题材、换时长、换机位时保持五段式结构与细化程度，不照搬它的设定。
+Key points: "only ..." plus "no ..." — or, for a narrated piece, specify voice-over language, delivery, BGM style and relative level.
+
+## Self-check
+
+- [ ] Does every beat contain concrete nouns, actions, numbers or filmable images — no vague praise words?
+- [ ] Does each visual element carry material or state (wet, old, creased, reflective, misty, dusty)?
+- [ ] Are subject actions written as processes, not one-line "passes by"?
+- [ ] Is camera movement explicit (direction, speed, texture, start/end) with a clear exclusion list?
+- [ ] Is the location pinned down, and does the light spec include color, contrast and a negative list?
+- [ ] Does the timeline cover the full duration, split to the real rhythm (not forced to 10s / six beats / one take)?
+- [ ] Does section 04 cover grade, wear, depth and structural stability?
+- [ ] Does section 05 enumerate and bound the sound?
+- [ ] Is everything unwanted written as an explicit "no ...", and is the prompt entirely in English?
+
+## Examples
+
+- English full example (10s, 16:9, top-down drone descent over a plateau waterfall): [`examples/prompt-plateau-waterfall-drone.md`](../examples/prompt-plateau-waterfall-drone.md)
+- Chinese source sample kept for reference on the level of detail: [`examples/prompt-live-action-wuzhen.md`](../examples/prompt-live-action-wuzhen.md)

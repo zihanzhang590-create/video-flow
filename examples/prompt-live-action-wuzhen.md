@@ -1,6 +1,6 @@
 # 样例：乌镇西栅·雨后清晨（真人实拍 · 单次连续手持拍摄 · 约 10 秒）
 
-> 对应模板：[`docs/prompt-template.md`](../docs/prompt-template.md)。这是按五段式模板清洗排版后的完整样例，可直接作为 `storyboard.md` 正文派单。
+> 对应模板：[`docs/prompt-template.md`](../docs/prompt-template.md)。这是按五段式模板清洗排版后的**中文原样例**，保留用于对照细化程度；**新提示词请统一按英文五段式模板撰写**，英文完整样例见 [`examples/prompt-plateau-waterfall-drone.md`](prompt-plateau-waterfall-drone.md)。可直接作为 `storyboard.md` 正文参考。
 
 乌镇西栅·雨后清晨
 真人实拍视频提示词 / 约 10 秒 / 单次连续手持拍摄

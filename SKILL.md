@@ -1,11 +1,11 @@
 ---
 name: video-flow
-description: Muse 云端生成 + DSH 本地合成的视频工作流（v0.5 开源整理版）。Muse 负责脚本分镜、关键帧、图生视频/文生视频与配音文案；DSH 本地负责素材落盘、ffmpeg 剪辑拼接、字幕烧录、封面截取与验收回报。附五段式视频提示词细化模板（docs/prompt-template.md）。
+description: Muse 云端生成 + DSH 本地合成的视频工作流（v0.6 开源整理版）。Muse 负责脚本分镜、关键帧、图生视频/文生视频与配音文案；DSH 本地负责规格/英文提示词、素材落盘、ffmpeg 剪辑拼接、字幕烧录、封面截取与验收回报。附英文五段式视频提示词细化模板（docs/prompt-template.md）。
 ---
 
-# video-flow（v0.5 开源整理版）
+# video-flow（v0.6 开源整理版）
 
-> 状态：v0.5 开源整理版（2026-12-17 增补五段式视频提示词细化模板与样例——格式沿用社区 Muse 实拍样例，不限题材/时长/机位；附派单/等待/归档脚本）。付费与对外发布一律先问用户（Owner）本人；文中未定项标 `[TBD]`；2026-12-16 冒烟单已实测回填交付通道与验收工具。
+> 状态：v0.6 开源整理版（2026-12-17：新视频提示词统一改为**英文五段式**，增补英文完整样例；README 扩写为详细项目介绍）。付费与对外发布一律先问用户（Owner）本人；文中未定项标 `[TBD]`；2026-12-16 冒烟单已实测回填交付通道与验收工具。
 
 ## 1. 定位与分工
 
@@ -92,29 +92,34 @@ budget_limit_credit: "[TBD]"
 - 声音：默认目标 MP4 为 H.264 + AAC、`yuv420p`；有配音/BGM 时在派单里写明音量与是否保留原声。
 - 生成片段默认不带文字、水印、logo；确需画面内文字时逐字给出并注明位置。
 
-## 4.1 视频提示词模板：五段式细化（格式沿用社区 Muse 实拍样例）
+## 4.1 视频提示词模板：英文五段式细化（English-first）
 
-写任何视频镜头的提示词（题材、时长、机位、镜头数都按你的片子来）时，按以下五段式格式写给生成方。**要学的是样例「细化到可执行」的写法**：镜头怎么动、场景具体到哪条街、每一段时间里发生什么、材质是什么质地、声音由哪些组成、明确不要什么。完整模板与填空句式见 [`docs/prompt-template.md`](docs/prompt-template.md)，清洗后的完整样例见 [`examples/prompt-live-action-wuzhen.md`](examples/prompt-live-action-wuzhen.md)（样例恰好是约 10 秒单次连续手持，只是它这条片子的选择，不是模板的硬性要求）。
+写任何视频镜头的提示词（题材、时长、机位、镜头数都按你的片子来）时，**新提示词统一用英文**写给生成方，按以下五段式格式写。**要学的是样例「细化到可执行」的写法**：镜头怎么动、场景具体到哪条街、每一段时间里发生什么、材质是什么质地、声音由哪些组成、明确不要什么。完整英文模板与填空句式见 [`docs/prompt-template.md`](docs/prompt-template.md)，英文完整样例见 [`examples/prompt-plateau-waterfall-drone.md`](examples/prompt-plateau-waterfall-drone.md)；中文原样例 [`examples/prompt-live-action-wuzhen.md`](examples/prompt-live-action-wuzhen.md) 保留用于对照细化程度（样例恰好是约 10 秒单次连续手持，不是模板的硬性要求）。
 
 ```text
-<主题/地点>·<时间/氛围>
-<视频类型> / <时长> / <拍摄方式>
+<THEME / LOCATION> — <TIME / ATMOSPHERE>
+<VIDEO TYPE> / <DURATION> / <SHOOTING METHOD>
 
-01 拍摄与运动要求
-02 场景与时间
-03 镜头路径与时间轴
-04 真实质感要求
-05 声音
+A cinematic <DURATION>, <ASPECT RATIO>, <FPS>, photorealistic <LIVE-ACTION / DOCUMENTARY / AERIAL> video —
+one continuous unbroken shot, no cuts, no scene changes, no transitions, <CAMERA PERSPECTIVE>.
+
+01 CAMERA & MOTION
+02 SETTING & TIME
+03 SHOT PATH & TIMELINE
+04 PHOTOREALISM & TEXTURE
+05 AUDIO
+CONSTRAINTS   # optional global exclusions
 ```
 
 细化规则（按你的片子取舍，不硬套样例的 10 秒 / 一镜到底 / 手持）：
 
-- **01 拍摄与运动要求**：写清时长与速度（实时 / 慢动作 / 延时）、拍摄方式（单次连续手持 / 多镜头 / 固定机位 / ……）、机位与运镜路径、运动质感（呼吸起伏、左右晃动、步伐顿挫、平稳推进……）、起止点与明确的禁止项（不做无意义静止、定格、幻灯片、突然转向、切镜、CGI……按实际拍法写）；写明视差关系：近处前景掠过、远景参照物随运动变大或虚化、地面从脚下向后掠过——这是「镜头真的在动」的证据。
-- **02 场景与时间**：先钉死具体地点（「具体地点是 X，不是泛泛的 Y」），再写时间/天气/环境状态（水面涟漪与倒影、薄雾水汽、雪/雨/光）与材质做旧原因（雨水浸润、斑驳、污渍、磨损、积雪）；光线写清方向、色温、对比（如「清晨柔和自然光，略灰、略冷、低对比」）并写否定清单（不要高饱和、HDR、美颜磨皮、过度锐化）。
-- **03 镜头路径与时间轴**：按实际时长与节奏切时间段（样例 10 秒分 6 段；15 秒可切 4—8 段，5 秒可切 2—3 段；多镜头按镜头写，段数与秒数不硬套）；每段写清镜头在哪 / 怎么动、出现什么、主体在做什么（动作要写过程：船桨入水出水、重心变化、整理物品、被风吹动，不写静止道具）、前景 / 背景的相对运动与视差、细节质感；每段一个注意焦点，段落之间写清衔接（减速 / 转向 / 切镜 / 停住），覆盖完整时长。
-- **04 真实质感要求**：用「真实 A、真实 B、真实 C」句式逐项对齐材质与光学细节（菲涅尔反射、细碎波纹、薄雾、木纹、瓦片、布料纤维、皮肤毛孔与手部纹理……）；道具做旧（旧漆、磨损、折痕、布边、褶皱、轻微透光）；画质（轻微自然胶片颗粒、低饱和、阴影柔和）；层次（不是贴图）；结构（透视稳定、不扭曲不变形）。
-- **05 声音**：穷举环境声 / 音效元素并限定范围（「只有……」「不要音乐、不要旁白、不要音效夸张化」）；需要 BGM / 旁白时写明声音设计与音量。
-- **换主题不换格式**：替换各段的地点 / 前景 / 远景 / 事件 / 材质 / 声音即可，五段格式与细化程度保持；派单时把填好的全文放进该镜头的 `storyboard.md`（或 `spec.json` 的 `storyboard[].desc`）；画面文字默认 `none`，需要时逐字给出。
+- **01 CAMERA & MOTION**：写清时长与速度（real-time / slow motion / time-lapse）、拍摄方式（single continuous handheld / multi-shot / fixed camera / ……）、机位与运镜路径、运动质感（breathing, natural sway, gentle steps, stabilized glide……）、起止点与明确的禁止项（no meaningless freeze, no slideshow, no sudden turn, no cut, no CGI……按实际拍法写）；写明视差关系：foreground elements slide past the lens、distant reference grows larger or falls into soft focus、ground/water flows backward beneath the camera——这是「镜头真的在动」的证据。
+- **02 SETTING & TIME**：先钉死具体地点（「The exact location is X, not a generic Y」），再写时间/天气/环境状态（water ripples and reflections、thin mist and moisture、snow/rain/light）与材质做旧原因（rain soaking, stains, wear, snow）；光线写清方向、色温、对比（如 soft overcast morning light / warm low golden side-backlight）并写否定清单（no postcard saturation, no HDR, no beauty smoothing, no over-sharpening）。
+- **03 SHOT PATH & TIMELINE**：按实际时长与节奏切时间段（10 秒可切 4–7 段，5 秒可切 2–3 段，多镜头按镜头写，段数与秒数不硬套）；每段写清镜头在哪 / 怎么动、出现什么、主体在做什么（动作要写过程：oar enters and leaves the water、weight shifts、cloth moves in the wind，不写静止道具）、前景 / 背景的相对运动与视差、细节质感；每段一个注意焦点，段落之间写清衔接（decelerate / turn / cut / stop），覆盖完整时长。
+- **04 PHOTOREALISM & TEXTURE**：用「Real A, real B, real C...」句式逐项对齐材质与光学细节（Fresnel reflection、fine ripples、thin mist、wood grain、roof tiles、fabric fibers、skin pores and hand texture……）；道具做旧（old paint, scuffs, creases, frayed edges, slight translucency）；画质（subtle natural film grain、low saturation、soft shadows）；层次（not a flat texture map）；结构（stable perspective, no warping or melting）。
+- **05 AUDIO**：穷举环境声 / 音效元素并限定范围（「Natural ambient sound only: ...」「No music, no voice-over, no exaggerated sound effects」）；需要 BGM / 旁白时写明声音设计与音量。
+- **CONSTRAINTS**（可选）：集中放全局禁止项，如 no text, no subtitles, no watermarks, no logos, no extra cuts, no AI-smooth morphing。
+- **换主题不换格式**：替换各段的地点 / 前景 / 远景 / 事件 / 材质 / 声音即可，五段格式、英文与细化程度保持；派单时把填好的全文放进该镜头的 `storyboard.md`（或 `spec.json` 的 `storyboard[].desc`）；画面文字默认 `none`，需要时逐字给出。
 
 ## 5. 预算与审批门槛
 
@@ -285,4 +290,4 @@ outputs/<job>/
 - 生成片段与成片可能包含账号水印或平台标识时，应在验收项中注明来源并避免把带个人信息的素材公开发布。
 
 ---
-版本：v0.5（2026-12-17 开源整理版；五段式视频提示词细化模板：格式沿用样例，不限题材、时长与机位）。
+版本：v0.6（2026-12-17 开源整理版；视频提示词统一英文五段式：CAMERA & MOTION / SETTING & TIME / SHOT PATH & TIMELINE / PHOTOREALISM & TEXTURE / AUDIO，不限题材、时长与机位；附英文完整样例；README 详细化）。
